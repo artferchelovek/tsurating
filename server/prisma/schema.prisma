@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  VIEWER
+  MANAGER
+  ADMIN
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  fio       String
+  role      Role     @default(VIEWER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ColumnSetting {
+  id         String   @id @default(uuid())
+  key        String   @unique
+  label      String
+  type       String
+  visibility String
+  mapping1c  String?
+  minScore   Int?
+  colorRules Json     @default("[]")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Applicant {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  data      Json     @default("{}")
+}
+
+model SystemSetting {
+  id        String   @id @default("global_config")
+  sortRules Json     @default("[]")
+  updatedAt DateTime @updatedAt
+}
